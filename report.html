@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剃毛後叮嚀與美容報告產生器 - 琪淇寵物美容</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7eb6e6;
+      --primary-dark: #4a89c4;
+      --secondary: #68b0ab;
+      --bg: #f6faff;
+      --card-bg: #ffffff;
+      --text-main: #2d3e50;
+      --text-muted: #5f7185;
+      --border: #e1ecf7;
+      --shadow: 0 8px 24px rgba(45, 62, 80, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #eef6ff 0%, #e1effe 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #c4dcf4;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #cce1f6;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .back-btn:hover { background: #eef6ff; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cce1f6;
+      border-radius: 12px;
+      background: #f9fcff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .btn-copy {
+      margin-top: 10px;
+      background: var(--secondary);
+    }
+
+    .output-box {
+      margin-top: 14px;
+      display: none;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      background: #eef6ff;
+      border: 2px dashed #b8d8f8;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回到琪淇寵物美容首頁</a>
+      <h1>📝 說明：叮嚀與美容報告產生器</h1>
+      <p class="subtitle">快速產生溫馨文字，直接複製貼上用 LINE 傳給飼主！</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- 工具 1：剃毛後叮嚀產生器 -->
+      <section class="card">
+        <h2>✂️ 剃毛後叮嚀產生器</h2>
+        <div class="form-group">
+          <label for="shavePetName">毛孩名字</label>
+          <input type="text" id="shavePetName" placeholder="例如：QQ、球球">
+        </div>
+        <div class="form-group">
+          <label for="shaveReason">剃毛原因／狀況</label>
+          <select id="shaveReason">
+            <option value="summer">天氣熱剃短涼爽</option>
+            <option value="tangle">打結嚴重剃短重留</option>
+            <option value="skin">皮膚照護需求剃短</option>
+          </select>
+        </div>
+        <button class="btn" onclick="genShaveNote()">產生剃毛後叮嚀</button>
+
+        <div class="output-box" id="shaveOutputBox">
+          <textarea id="shaveOutput" readonly></textarea>
+          <button class="btn btn-copy" onclick="copyText('shaveOutput', this)">複製文字</button>
+        </div>
+      </section>
+
+      <!-- 工具 2：美容完成報告產生器 -->
+      <section class="card">
+        <h2>🛁 美容完成報告產生器</h2>
+        <div class="form-group">
+          <label for="reportPetName">毛孩名字</label>
+          <input type="text" id="reportPetName" placeholder="例如：QQ、球球">
+        </div>
+        <div class="form-group">
+          <label for="reportService">今天做的項目</label>
+          <select id="reportService">
+            <option value="基礎洗澡">基礎洗澡</option>
+            <option value="造型剪毛">造型剪毛</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reportMood">今天表現如何</label>
+          <select id="reportMood">
+            <option value="非常乖巧穩定">非常乖巧穩定</option>
+            <option value="一開始有點緊張，後來很配合">一開始有點緊張，後來很配合</option>
+            <option value="剪指甲比較敏感，但都有順利完成">剪指甲比較敏感，但都有順利完成</option>
+          </select>
+        </div>
+        <button class="btn" onclick="genReport()">產生美容完成報告</button>
+
+        <div class="output-box" id="reportOutputBox">
+          <textarea id="reportOutput" readonly></textarea>
+          <button class="btn btn-copy" onclick="copyText('reportOutput', this)">複製文字</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 琪淇寵物美容 · 小工具專區</p>
+  </footer>
+
+  <script>
+    function genShaveNote() {
+      const name = document.getElementById('shavePetName').value.trim() || '毛孩';
+      const reason = document.getElementById('shaveReason').value;
+
+      let extra = '';
+      if (reason === 'summer') {
+        extra = '剃短後散熱變快，出門散步記得避開正中午大太陽，避免皮膚曬傷喔！';
+      } else if (reason === 'tangle') {
+        extra = '這次因為打結較緊密所以剃短重留，之後新毛長出來時記得每 2–3 天梳毛一次喔！';
+      } else {
+        extra = '剃短後方便觀察與擦藥，請保持皮膚乾爽，避免一直舔咬剃毛部位。';
+      }
+
+      const text = `【琪淇寵物美容 · 剃毛後溫馨叮嚀】\n${name} 今天剃毛辛苦囉！💙\n1. 剛剃完毛可能會覺得涼涼的或有點不習慣，回家可以多安撫鼓勵牠。\n2. ${extra}\n有任何問題都歡迎隨時 LINE 問我們喔！`;
+
+      document.getElementById('shaveOutput').value = text;
+      document.getElementById('shaveOutputBox').style.display = 'block';
+    }
+
+    function genReport() {
+      const name = document.getElementById('reportPetName').value.trim() || '毛孩';
+      const service = document.getElementById('reportService').value;
+      const mood = document.getElementById('reportMood').value;
+
+      const text = `【琪淇寵物美容 · 美容完成報告】\n媽咪／爸比您好！${name} 今天的「${service}」已經香噴噴完成囉✨\n🐾 今日表現：${mood}\n🛁 照護狀態：指甲已修剪、耳朵已清潔，毛髮蓬鬆柔順！\n現在可以隨時過來接 ${name} 回家囉 💙`;
+
+      document.getElementById('reportOutput').value = text;
+      document.getElementById('reportOutputBox').style.display = 'block';
+    }
+
+    function copyText(id, btn) {
+      const el = document.getElementById(id);
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      const old = btn.textContent;
+      btn.textContent = '已複製！✓';
+      setTimeout(() => btn.textContent = old, 1500);
+    }
+  </script>
+</body>
+</html>

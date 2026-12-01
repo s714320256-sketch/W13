@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>打結程度判斷 - 琪淇寵物美容</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7eb6e6;
+      --primary-dark: #4a89c4;
+      --secondary: #68b0ab;
+      --bg: #f6faff;
+      --card-bg: #ffffff;
+      --text-main: #2d3e50;
+      --text-muted: #5f7185;
+      --border: #e1ecf7;
+      --shadow: 0 8px 24px rgba(45, 62, 80, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #eef6ff 0%, #e1effe 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #c4dcf4;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #cce1f6;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .back-btn:hover { background: #eef6ff; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .option-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #f9fcff;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary);
+      background: #eef6ff;
+    }
+
+    .option-card.active {
+      border-color: var(--primary-dark);
+      background: #e1effe;
+    }
+
+    .option-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .option-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      background: #eef6ff;
+      border: 2px dashed #b8d8f8;
+      border-radius: 14px;
+      padding: 18px;
+      display: none;
+    }
+
+    .result-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回到琪淇寵物美容首頁</a>
+      <h1>🔍 查：打結程度判斷</h1>
+      <p class="subtitle">點選最符合毛孩目前毛況的敘述，馬上了解處理方式！</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p><strong>請選擇毛孩目前的毛髮狀況：</strong></p>
+
+      <div class="option-list">
+        <div class="option-card" onclick="selectLevel(1, this)">
+          <div class="option-title">✨ 幾乎沒有打結</div>
+          <div class="option-desc">梳子可以從頭順順梳到尾，頂多耳後或腳底有一點點小毛球。</div>
+        </div>
+
+        <div class="option-card" onclick="selectLevel(2, this)">
+          <div class="option-title">🧶 輕度～中度打結</div>
+          <div class="option-desc">腋下、脖子、耳朵後面有明顯一顆一顆的毛結，但還沒貼緊皮膚。</div>
+        </div>
+
+        <div class="option-card" onclick="selectLevel(3, this)">
+          <div class="option-title">🪨 嚴重打結（整片毛氈）</div>
+          <div class="option-desc">毛髮已經結成一整片硬塊貼在皮膚上，梳子完全插不進去。</div>
+        </div>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-title" id="resultTitle"></div>
+        <p id="resultText"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 琪淇寵物美容 · 小工具專區</p>
+  </footer>
+
+  <script>
+    function selectLevel(level, el) {
+      document.querySelectorAll('.option-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+
+      const data = {
+        1: {
+          title: '💚 狀況很好！不需額外拆結',
+          text: '可以直接進行正常的基礎洗澡或造型剪毛喔！建議回家後維持每 2–3 天用針梳輕輕梳毛，就能一直保持蓬鬆可愛。'
+        },
+        2: {
+          title: '💛 建議溫柔拆結保養',
+          text: '美容師會使用護毛噴霧慢慢幫毛孩把結梳開，盡量保留原本的毛長與造型。視打結範圍可能會酌收拆結費（約 NT$ 200 起）。'
+        },
+        3: {
+          title: '💙 為了毛孩皮膚健康，建議剃短重留',
+          text: '貼皮的毛氈硬拉會讓毛孩非常痛，也容易悶出濕疹。為了安全與舒適，我們會建議將打結處剃短，重新留出健康漂亮的新毛喔！'
+        }
+      };
+
+      document.getElementById('resultTitle').textContent = data[level].title;
+      document.getElementById('resultText').textContent = data[level].text;
+      document.getElementById('resultBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

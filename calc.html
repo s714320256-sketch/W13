@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>價格試算與洗澡頻率建議 - 琪淇寵物美容</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7eb6e6;
+      --primary-dark: #4a89c4;
+      --secondary: #68b0ab;
+      --bg: #f6faff;
+      --card-bg: #ffffff;
+      --text-main: #2d3e50;
+      --text-muted: #5f7185;
+      --border: #e1ecf7;
+      --shadow: 0 8px 24px rgba(45, 62, 80, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #eef6ff 0%, #e1effe 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #c4dcf4;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #cce1f6;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #eef6ff; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    select, input[type="checkbox"] {
+      font-family: inherit;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cce1f6;
+      border-radius: 12px;
+      background: #f9fcff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f9fcff;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .result-box {
+      margin-top: 18px;
+      background: #eef6ff;
+      border: 2px dashed #b8d8f8;
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+
+    .result-price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 4px 0;
+    }
+
+    .result-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回到琪淇寵物美容首頁</a>
+      <h1>🧮 算：價格試算與洗澡頻率建議</h1>
+      <p class="subtitle">先估算大概費用與建議洗澡週期，讓飼主更安心！</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- 工具 1：價格試算器 -->
+      <section class="card">
+        <h2>💰 洗澡美容價格試算器</h2>
+        <div class="form-group">
+          <label for="size">毛孩體型</label>
+          <select id="size">
+            <option value="small">小型犬（5kg 以下，如比熊、貴賓）</option>
+            <option value="medium">中型犬（5–15kg，如柴犬、柯基）</option>
+            <option value="large">大型犬（15kg 以上，如黃金、哈士奇）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="service">服務項目</label>
+          <select id="service">
+            <option value="bath">🛁 基礎洗澡（含吹整、剪指甲、清耳朵）</option>
+            <option value="groom">✂️ 造型剪毛（含基礎洗澡＋全身修剪）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>額外狀況（可複選）</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" id="doubleCoat"> 雙層毛／毛量特別多（+NT$ 150）
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="tangle"> 有輕微打結需拆結（+NT$ 200）
+            </label>
+          </div>
+        </div>
+
+        <button class="btn" onclick="calcPrice()">立即試算價格</button>
+
+        <div class="result-box" id="priceResult">
+          <div>預估費用：</div>
+          <div class="result-price" id="priceValue">NT$ 500 起</div>
+          <p class="result-note">💙 此為初步試算，實際價格依現場毛況微調，歡迎 LINE 詢問！</p>
+        </div>
+      </section>
+
+      <!-- 工具 2：洗澡頻率建議 -->
+      <section class="card">
+        <h2>📅 洗澡頻率建議</h2>
+        <div class="form-group">
+          <label for="coatType">毛孩毛髮類型</label>
+          <select id="coatType">
+            <option value="short">短毛（如法鬥、米格魯）</option>
+            <option value="curly">捲毛／長毛（如比熊、貴賓、瑪爾濟斯）</option>
+            <option value="double">雙層毛（如柴犬、柯基、薩摩耶）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="lifestyle">平常生活習慣</label>
+          <select id="lifestyle">
+            <option value="indoor">幾乎都在室內活動</option>
+            <option value="daily">每天出門散步跑跳</option>
+            <option value="outdoor">常去草地、公園或海邊玩</option>
+          </select>
+        </div>
+
+        <button class="btn" onclick="calcFreq()">查看建議頻率</button>
+
+        <div class="result-box" id="freqResult">
+          <div>建議洗澡頻率：</div>
+          <div class="result-price" id="freqValue">每 2–3 週一次</div>
+          <p class="result-note" id="freqNote"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 琪淇寵物美容 · 小工具專區</p>
+  </footer>
+
+  <script>
+    function calcPrice() {
+      const size = document.getElementById('size').value;
+      const service = document.getElementById('service').value;
+      const doubleCoat = document.getElementById('doubleCoat').checked;
+      const tangle = document.getElementById('tangle').checked;
+
+      const basePrices = {
+        bath: { small: 500, medium: 750, large: 1000 },
+        groom: { small: 900, medium: 1200, large: 1600 }
+      };
+
+      let total = basePrices[service][size];
+      if (doubleCoat) total += 150;
+      if (tangle) total += 200;
+
+      document.getElementById('priceValue').textContent = `NT$ ${total.toLocaleString()} 起`;
+      document.getElementById('priceResult').style.display = 'block';
+    }
+
+    function calcFreq() {
+      const coat = document.getElementById('coatType').value;
+      const life = document.getElementById('lifestyle').value;
+
+      let freq = '每 2–3 週一次';
+      let note = '適度清潔能保持皮膚健康，也不會洗掉太多保護油脂喔！';
+
+      if (life === 'outdoor') {
+        freq = '每 1–2 週一次';
+        note = '常在草地跑跳容易沾附灰塵與蟲蟲，建議縮短洗澡間隔，並搭配定期梳毛。';
+      } else if (coat === 'curly') {
+        freq = '每 2 週一次';
+        note = '捲毛與長毛容易打結，建議每 2 週洗澡保養，並定期修剪造型。';
+      } else if (coat === 'short' && life === 'indoor') {
+        freq = '每 3–4 週一次';
+        note = '短毛且多在室內活動的毛孩，平常用濕毛巾擦拭腳掌即可，不用太頻繁洗澡。';
+      }
+
+      document.getElementById('freqValue').textContent = freq;
+      document.getElementById('freqNote').textContent = note;
+      document.getElementById('freqResult').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
