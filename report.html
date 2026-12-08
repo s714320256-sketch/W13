@@ -154,8 +154,23 @@
       font-size: 0.9rem;
     }
   </style>
+  <link rel="stylesheet" href="site-common.css">
 </head>
 <body>
+  <nav class="top-nav" aria-label="主導覽列">
+    <div class="top-nav-inner">
+      <a href="index.html" class="nav-brand">🐾 琪淇寵物美容</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="calc.html" class="nav-link">價格試算</a>
+        <a href="check.html" class="nav-link">打結判斷</a>
+        <a href="report.html" class="nav-link active">美容報告</a>
+        <a href="member.html" class="nav-link">會員專區</a>
+        <a href="index.html#faq" class="nav-link">常見問題</a>
+        <a href="index.html#booking" class="nav-link nav-cta">線上預約</a>
+      </div>
+    </div>
+  </nav>
   <header>
     <div class="container">
       <a href="index.html" class="back-btn">← 回到琪淇寵物美容首頁</a>
@@ -265,5 +280,6 @@
       setTimeout(() => btn.textContent = old, 1500);
     }
   </script>
+  <a href="index.html#booking" class="fab-contact" aria-label="立即預約">💬 立即預約</a>
 </body>
 </html>

@@ -1,0 +1,114 @@
+/* 共用頂部導覽列與右下角懸浮聯絡按鈕 */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e1ecf7;
+  box-shadow: 0 2px 12px rgba(45, 62, 80, 0.05);
+}
+
+.top-nav-inner {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #4a89c4;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #2d3e50;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background-color: #eef6ff;
+  color: #4a89c4;
+}
+
+.nav-link.active {
+  background-color: #4a89c4;
+  color: #ffffff;
+}
+
+.nav-link.nav-cta {
+  background-color: #68b0ab;
+  color: #ffffff;
+}
+
+.nav-link.nav-cta:hover {
+  background-color: #559994;
+  color: #ffffff;
+}
+
+/* 右下角懸浮聯絡按鈕 */
+.fab-contact {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #68b0ab 0%, #4a89c4 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(74, 137, 196, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.fab-contact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(74, 137, 196, 0.45);
+}
+
+@media (max-width: 640px) {
+  .top-nav-inner {
+    padding: 10px 14px;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+
+  .fab-contact {
+    right: 16px;
+    bottom: 16px;
+    padding: 11px 16px;
+    font-size: 0.9rem;
+  }
+}
